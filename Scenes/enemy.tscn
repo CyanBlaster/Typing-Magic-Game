@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://drqawn313ye7h"]
+
+[ext_resource type="Script" uid="uid://dntqnjs0cs8of" path="res://Scripts/enemy.gd" id="1_4gyqm"]
+[ext_resource type="Texture2D" uid="uid://5d6j0bsggb43" path="res://Sprites/icon.svg" id="1_7k104"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4gyqm"]
+radius = 35.0
+height = 108.0
+
+[node name="enemy" type="CharacterBody2D"]
+script = ExtResource("1_4gyqm")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1, 0.49999905)
+scale = Vector2(0.5625, 0.86718744)
+texture = ExtResource("1_7k104")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_4gyqm")
