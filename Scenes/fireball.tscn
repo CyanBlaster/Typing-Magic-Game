@@ -46,13 +46,14 @@ _data = {
 
 [node name="fireball" type="Node2D"]
 
-[node name="Fireball" type="CharacterBody2D" parent="." node_paths=PackedStringArray("animation")]
+[node name="Fireball" type="CharacterBody2D" parent="." node_paths=PackedStringArray("animation", "sprite")]
 script = ExtResource("1_0mxqg")
 animation = NodePath("AnimationPlayer")
+sprite = NodePath("Sprite2D")
 
-[node name="Area2D" type="Area2D" parent="Fireball"]
+[node name="fireball" type="Area2D" parent="Fireball"]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Fireball/Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fireball/fireball"]
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_xi7wk")
 
@@ -67,3 +68,5 @@ region_rect = Rect2(26.70475, 48.223667, 23.132637, 17.686687)
 libraries = {
 &"": SubResource("AnimationLibrary_hcgvv")
 }
+
+[connection signal="body_entered" from="Fireball/fireball" to="Fireball" method="_on_fireball_body_entered"]

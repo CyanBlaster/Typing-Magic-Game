@@ -1,14 +1,20 @@
 extends CharacterBody2D
 
 @export var animation : AnimationPlayer
+@export var sprite : Sprite2D
+
 const SPEED = 500.0
 var times = 5
+var direction = global.Direct
 
 func _ready() -> void:
 	animation.play("strike")
+	if(direction < 0):
+		sprite.flip_h = true
+	
 
 func _physics_process(_delta: float) -> void:
-	velocity.x = SPEED
+	velocity.x = SPEED * direction
 	move_and_slide()
 
 func _process(_delta: float) -> void:

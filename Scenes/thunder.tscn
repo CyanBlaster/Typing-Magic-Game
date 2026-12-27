@@ -45,9 +45,10 @@ _data = {
 
 [node name="thunder" type="Node2D"]
 
-[node name="projectile" type="CharacterBody2D" parent="." node_paths=PackedStringArray("animation")]
+[node name="projectile" type="CharacterBody2D" parent="." node_paths=PackedStringArray("animation", "sprite")]
 script = ExtResource("1_gorm0")
 animation = NodePath("AnimationPlayer")
+sprite = NodePath("Sprite2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="projectile"]
 position = Vector2(0, -1)
@@ -56,9 +57,9 @@ texture = ExtResource("2_52jvm")
 region_enabled = true
 region_rect = Rect2(277.63257, 12.000048, 49.368164, 229.10817)
 
-[node name="Area2D" type="Area2D" parent="projectile"]
+[node name="thunder" type="Area2D" parent="projectile"]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="projectile/Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="projectile/thunder"]
 position = Vector2(-6, 0)
 shape = SubResource("RectangleShape2D_5xp8j")
 

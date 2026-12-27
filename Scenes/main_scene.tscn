@@ -13,4 +13,22 @@ position = Vector2(-593, -24)
 position = Vector2(2, 2)
 
 [node name="enemy" parent="." instance=ExtResource("3_jv6wh")]
-position = Vector2(2229, 294)
+position = Vector2(2292, 357)
+
+[node name="enemy2" parent="." instance=ExtResource("3_jv6wh")]
+position = Vector2(3283, 353)
+
+[node name="enemy5" parent="." instance=ExtResource("3_jv6wh")]
+position = Vector2(4415, 348)
+
+[node name="enemy6" parent="." instance=ExtResource("3_jv6wh")]
+position = Vector2(3955, 349)
+
+[node name="enemy7" parent="." instance=ExtResource("3_jv6wh")]
+position = Vector2(3596, 352)
+
+[node name="enemy3" parent="." instance=ExtResource("3_jv6wh")]
+position = Vector2(2708, 350)
+
+[node name="enemy4" parent="." instance=ExtResource("3_jv6wh")]
+position = Vector2(2993, 353)
