@@ -95,6 +95,9 @@ func spellCheck() -> void:
 			Ride.position.x = global.PosX + 100
 			Ride.position.y = global.PosY
 			get_tree().current_scene.add_child(Ride)
+		elif(line.text == "Magical-Heal"):
+			print("I cast Heal Spell!")
+			health += 1
 		elif(line.text == "Limit-Break"):
 			print("I cast Power Spell!")
 			saiyan.play()
