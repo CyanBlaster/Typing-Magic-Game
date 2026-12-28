@@ -2,19 +2,21 @@ extends CharacterBody2D
 
 var velo = 0
 var durability = 3
+var timer = 30
 
 func _ready() -> void:
 	position.y -= 100
 
-func _process(_delta: float) -> void:
-	pass
+func _process(delta: float) -> void:
+	timer -= delta
+	if(timer <= 0):
+		queue_free()
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	
 	velocity.x = velo * global.Direction
-	
 	move_and_slide()
 	
 

@@ -2,22 +2,25 @@ extends CharacterBody2D
 
 const SPEED = 800.0
 const JUMP_VELOCITY = -550.0
-var fireball = preload("res://Scenes/fireball.tscn")
-var ice = preload("res://Scenes/ice.tscn")
-var thunder = preload("res://Scenes/thunder.tscn")
-var earth = preload("res://Scenes/earth.tscn")
-var ride = preload("res://Scenes/ride.tscn")
+var fireball = preload("res://Scenes/Spells/fireball.tscn")
+var ice = preload("res://Scenes/Spells/ice.tscn")
+var thunder = preload("res://Scenes/Spells/thunder.tscn")
+var bigThunder = preload("res://Scenes/Spells/thunder2.tscn")
+var earth = preload("res://Scenes/Spells/earth.tscn")
+var bigEarth = preload("res://Scenes/Spells/earth2.tscn")
+var ride = preload("res://Scenes/Spells/ride.tscn")
 var health = 10
 var powerup = false
 var powerupTimer = 0
 @export var label : Label
 @export var line : LineEdit
 @export var powerupLine : Label
-
+@export var saiyan : AudioStreamPlayer
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+		
 	global.PosX = position.x
 	global.PosY = position.y
 	if Input.is_action_just_pressed("jump") and is_on_floor():
@@ -31,7 +34,6 @@ func _physics_process(delta: float) -> void:
 	else: 
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 	move_and_slide()
-	
 func spellCheck() -> void:
 	if(Input.is_action_just_pressed("spell")):
 		if(line.text == "fire"):
@@ -41,7 +43,13 @@ func spellCheck() -> void:
 			Fireball.position.y = global.PosY
 			get_tree().current_scene.add_child(Fireball)
 			if(powerup):
-				await get_tree().create_timer(0.1).timeout
+				line.text = ""
+				await get_tree().create_timer(0.2).timeout
+				Fireball = fireball.instantiate()
+				Fireball.position.x = global.PosX
+				Fireball.position.y = global.PosY
+				get_tree().current_scene.add_child(Fireball)
+				await get_tree().create_timer(0.2).timeout
 				Fireball = fireball.instantiate()
 				Fireball.position.x = global.PosX
 				Fireball.position.y = global.PosY
@@ -52,13 +60,23 @@ func spellCheck() -> void:
 			get_tree().current_scene.add_child(Ice)
 		elif(line.text == "thunder"):
 			print("I cast THUNDER SPELL!")
-			var Thunder = thunder.instantiate()
-			Thunder.position.x = global.PosX
-			Thunder.position.y = global.PosY
-			get_tree().current_scene.add_child(Thunder)
+			if(powerup):
+				var Thunder = bigThunder.instantiate()
+				Thunder.position.x = global.PosX
+				Thunder.position.y = global.PosY
+				get_tree().current_scene.add_child(Thunder)
+			else:
+				var Thunder = thunder.instantiate()
+				Thunder.position.x = global.PosX
+				Thunder.position.y = global.PosY
+				get_tree().current_scene.add_child(Thunder)
 		elif(line.text == "earth"):
 			print("I cast Earth Spell!")
-			var Earth = earth.instantiate()
+			var Earth
+			if(powerup):
+				Earth = bigEarth.instantiate()
+			else:
+				Earth = earth.instantiate()
 			Earth.position.x = global.PosX + 100
 			Earth.position.y = global.PosY
 			get_tree().current_scene.add_child(Earth)
@@ -70,17 +88,18 @@ func spellCheck() -> void:
 			get_tree().current_scene.add_child(Ride)
 		elif(line.text == "Limit-Break"):
 			print("I cast Power Spell!")
+			saiyan.play()
 			powerupTimer = 15
 			powerup = true
 		line.text = ""
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	label.text = "Health:" + str(health)
 	powerupLine.text = "Powerup Timer:" + str(round(powerupTimer))
 	spellCheck()
 	if(powerup):
 		powerupLine.show()
-		powerupTimer -= _delta
+		powerupTimer -= delta
 		if powerupTimer <= 0:
 			powerup = false
 			powerupLine.hide()

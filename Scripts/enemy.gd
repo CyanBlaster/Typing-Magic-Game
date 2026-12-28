@@ -1,9 +1,8 @@
 extends CharacterBody2D
 
 
-const SPEED = 2000.0
-const JUMP_VELOCITY = -400.0
-
+const SPEED = 2500.0
+var health = 2
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -13,15 +12,18 @@ func _physics_process(delta: float) -> void:
 	
 	velocity.x = direction.x * delta * SPEED
 	
-
 	move_and_slide()
 
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if(area.name.begins_with("fireball") or area.name.begins_with("thunder") or area.name.begins_with("crusher")):
-		queue_free()
+		health -= 1
+		if(health <= 0):
+			queue_free()
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if(body.name.begins_with("fireball") or body.name.begins_with("thunder") or body.name.begins_with("crusher")):
-		queue_free()
+		health -= 1
+		if(health <= 0):
+			queue_free()

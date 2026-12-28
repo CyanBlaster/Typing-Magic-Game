@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cto4t17rm0kfi"
-path="res://.godot/imported/SM64_Asset_Model_Boulder.webp-cd9ec0abc9a30ef112057743dced1f42.ctex"
+uid="uid://gw1fn3qsyhai"
+path="res://.godot/imported/player.png-b12d81cacd41edd115dbd315254b5ad9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/SM64_Asset_Model_Boulder.webp"
-dest_files=["res://.godot/imported/SM64_Asset_Model_Boulder.webp-cd9ec0abc9a30ef112057743dced1f42.ctex"]
+source_file="res://Sprites/player.png"
+dest_files=["res://.godot/imported/player.png-b12d81cacd41edd115dbd315254b5ad9.ctex"]
 
 [params]
 

@@ -3,7 +3,7 @@ extends CharacterBody2D
 @export var animation : AnimationPlayer
 @export var sprite : Sprite2D
 
-const SPEED = 500.0
+const SPEED = 1000.0
 var times = 5
 var direction = global.Direct
 

@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3 uid="uid://boo1lrjh2j2m6"]
+
+[ext_resource type="Script" uid="uid://bq3nofavs2al7" path="res://Scripts/ice_block.gd" id="1_5rd16"]
+[ext_resource type="Texture2D" uid="uid://ci438wqvyj4e8" path="res://Sprites/Ice Block.png" id="2_5rd16"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5rd16"]
+size = Vector2(128, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nke5j"]
+size = Vector2(133, 133)
+
+[node name="ice block" type="Node2D"]
+script = ExtResource("1_5rd16")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-1.2750049, 1.0000026)
+scale = Vector2(7.7970605, 8)
+texture = ExtResource("2_5rd16")
+region_enabled = true
+region_rect = Rect2(6.512001, 282.88385, 17.026497, 16.682068)
+
+[node name="ice2" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ice2"]
+shape = SubResource("RectangleShape2D_5rd16")
+
+[node name="ice" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ice"]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_nke5j")
+
+[connection signal="area_entered" from="ice" to="." method="_on_area_2d_area_entered"]

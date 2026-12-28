@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://crejgvwttyhj"]
 
-[ext_resource type="Script" uid="uid://j5nb34hmpjg0" path="res://Scenes/thunder.gd" id="1_gorm0"]
+[ext_resource type="Script" uid="uid://j5nb34hmpjg0" path="res://Scripts/thunder.gd" id="1_gorm0"]
 [ext_resource type="Texture2D" uid="uid://bs1cle0j5dx8x" path="res://Sprites/Pikachu Lightning.png" id="2_52jvm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5xp8j"]

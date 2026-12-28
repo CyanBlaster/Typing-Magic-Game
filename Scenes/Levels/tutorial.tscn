@@ -1,0 +1,122 @@
+[gd_scene load_steps=7 format=3 uid="uid://14kva7oatccp"]
+
+[ext_resource type="Texture2D" uid="uid://dw24ev74qyjly" path="res://Sprites/sky.png" id="1_fenkg"]
+[ext_resource type="PackedScene" uid="uid://c4jmebuhdckew" path="res://Scenes/Level Objects/ground.tscn" id="2_302wg"]
+[ext_resource type="PackedScene" uid="uid://ck5gp8nl5oiei" path="res://Scenes/Level Objects/player.tscn" id="3_idsh5"]
+[ext_resource type="PackedScene" uid="uid://kqaka3n03ghn" path="res://Scenes/Level Objects/block.tscn" id="4_mhlsa"]
+[ext_resource type="PackedScene" uid="uid://boo1lrjh2j2m6" path="res://Scenes/Level Objects/ice_block.tscn" id="5_302wg"]
+[ext_resource type="PackedScene" uid="uid://nyw2rdfkf2xr" path="res://slope.tscn" id="6_idsh5"]
+
+[node name="Tutorial" type="Node2D"]
+
+[node name="Sky" type="Sprite2D" parent="."]
+position = Vector2(-199, -417)
+scale = Vector2(7.984375, 7.984375)
+texture = ExtResource("1_fenkg")
+
+[node name="Sky2" type="Sprite2D" parent="Sky"]
+position = Vector2(126.12133, 0)
+texture = ExtResource("1_fenkg")
+
+[node name="Sky3" type="Sprite2D" parent="Sky/Sky2"]
+position = Vector2(124.994125, 0)
+texture = ExtResource("1_fenkg")
+
+[node name="Sky3" type="Sprite2D" parent="Sky"]
+position = Vector2(377.7378, -0.25048923)
+texture = ExtResource("1_fenkg")
+
+[node name="Sky2" type="Sprite2D" parent="Sky/Sky3"]
+position = Vector2(126.12133, 0)
+texture = ExtResource("1_fenkg")
+
+[node name="Sky3" type="Sprite2D" parent="Sky/Sky3/Sky2"]
+position = Vector2(124.994125, 0)
+texture = ExtResource("1_fenkg")
+
+[node name="Sky4" type="Sprite2D" parent="Sky"]
+position = Vector2(755.85126, -0.25048923)
+texture = ExtResource("1_fenkg")
+
+[node name="Sky2" type="Sprite2D" parent="Sky/Sky4"]
+position = Vector2(126.12133, 0)
+texture = ExtResource("1_fenkg")
+
+[node name="Sky3" type="Sprite2D" parent="Sky/Sky4/Sky2"]
+position = Vector2(124.994125, 0)
+texture = ExtResource("1_fenkg")
+
+[node name="Ground" parent="." instance=ExtResource("2_302wg")]
+position = Vector2(-712, -378)
+
+[node name="Player" parent="." instance=ExtResource("3_idsh5")]
+
+[node name="block" parent="." instance=ExtResource("4_mhlsa")]
+position = Vector2(884, -6)
+
+[node name="block2" parent="." instance=ExtResource("4_mhlsa")]
+position = Vector2(3740, -4)
+
+[node name="block3" parent="." instance=ExtResource("4_mhlsa")]
+position = Vector2(3740, -133)
+
+[node name="ice block" parent="." instance=ExtResource("5_302wg")]
+position = Vector2(2013, 0)
+
+[node name="ice block2" parent="ice block" instance=ExtResource("5_302wg")]
+position = Vector2(0, -129)
+
+[node name="ice block3" parent="ice block" instance=ExtResource("5_302wg")]
+position = Vector2(128, 0)
+
+[node name="ice block4" parent="ice block" instance=ExtResource("5_302wg")]
+position = Vector2(128, -129)
+
+[node name="Label" type="Label" parent="."]
+offset_left = -130.0
+offset_top = -211.0
+offset_right = 151.0
+offset_bottom = -140.0
+theme_override_font_sizes/font_size = 24
+text = "Welcome to the tutorial!
+Have fun!"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="."]
+offset_left = 749.0
+offset_top = -242.0
+offset_right = 1030.0
+offset_bottom = -171.0
+theme_override_font_sizes/font_size = 24
+text = "Press Space
+to jump over
+the block!"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="."]
+offset_left = 1579.0
+offset_top = -203.0
+offset_right = 1860.0
+offset_bottom = -95.0
+theme_override_font_sizes/font_size = 24
+text = "Looks like there's some
+ice blocks in your way...
+type \"fire\" in your
+textbox to melt this
+obstacle!"
+horizontal_alignment = 1
+
+[node name="Label4" type="Label" parent="."]
+offset_left = 3374.0
+offset_top = -206.0
+offset_right = 3655.0
+offset_bottom = -24.0
+theme_override_font_sizes/font_size = 24
+text = "Now type up
+the \"ice\" spell to build
+a slippery slope
+over this wall!"
+horizontal_alignment = 1
+
+[node name="Slope" parent="." instance=ExtResource("6_idsh5")]
+position = Vector2(4655, 0)

@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://dex7yc6s1r828"]
+
+[ext_resource type="Script" uid="uid://d1wfaluy5la7r" path="res://Scripts/earth.gd" id="1_idkmb"]
+[ext_resource type="Texture2D" uid="uid://cto4t17rm0kfi" path="res://Sprites/boulder.webp" id="2_ykrhc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i8j47"]
+radius = 121.016525
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8nujt"]
+radius = 93.0
+height = 258.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_i8j47"]
+radius = 97.0
+height = 256.0
+
+[node name="earth" type="CharacterBody2D"]
+script = ExtResource("1_idkmb")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(1.4411764, 1.4411765)
+texture = ExtResource("2_ykrhc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_i8j47")
+
+[node name="pushie" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pushie"]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_8nujt")
+
+[node name="crusher" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="crusher"]
+shape = SubResource("CapsuleShape2D_i8j47")
+
+[connection signal="area_entered" from="pushie" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="pushie" to="." method="_on_area_2d_area_exited"]

@@ -1,16 +1,17 @@
-[gd_scene load_steps=6 format=3 uid="uid://ck5gp8nl5oiei"]
+[gd_scene load_steps=7 format=3 uid="uid://ck5gp8nl5oiei"]
 
-[ext_resource type="Texture2D" uid="uid://5d6j0bsggb43" path="res://Sprites/icon.svg" id="1_4flbx"]
+[ext_resource type="Texture2D" uid="uid://gw1fn3qsyhai" path="res://Sprites/player.png" id="2_6t5aa"]
+[ext_resource type="AudioStream" uid="uid://pv6qoo8ov3lf" path="res://Audio/dbz-powerup (3).mp3" id="3_6t5aa"]
 [ext_resource type="Script" uid="uid://b85ktvvoj86b3" path="res://Scripts/player_movement.gd" id="3_i3pqv"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_onrkg"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_i3pqv"]
-radius = 42.0
+radius = 26.0
 height = 108.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cvnsp"]
-radius = 43.0
+radius = 28.0
 height = 110.0
 
 [node name="Player" type="Node2D"]
@@ -19,31 +20,24 @@ position = Vector2(1, 0)
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_onrkg")
 
-[node name="PlayerMovement" type="CharacterBody2D" parent="." node_paths=PackedStringArray("label", "line", "powerupLine")]
+[node name="PlayerMovement" type="CharacterBody2D" parent="." node_paths=PackedStringArray("label", "line", "powerupLine", "saiyan")]
 position = Vector2(-1, 0)
 script = ExtResource("3_i3pqv")
 label = NodePath("Health Tracker")
 line = NodePath("LineEdit")
 powerupLine = NodePath("Powerup Timer")
+saiyan = NodePath("AudioStreamPlayer")
 
 [node name="Sprite2D" type="Sprite2D" parent="PlayerMovement"]
-position = Vector2(0, -2)
-scale = Vector2(0.65625, 0.8671875)
-texture = ExtResource("1_4flbx")
+position = Vector2(-9, -4)
+scale = Vector2(1.5316644, 2.0239851)
+texture = ExtResource("2_6t5aa")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerMovement"]
 shape = SubResource("CapsuleShape2D_i3pqv")
 
 [node name="Camera2D" type="Camera2D" parent="PlayerMovement"]
 position = Vector2(1, 0)
-
-[node name="LineEdit" type="LineEdit" parent="PlayerMovement"]
-offset_left = -173.0
-offset_top = 101.0
-offset_right = 177.0
-offset_bottom = 132.0
-placeholder_text = "Enter Spell:"
-metadata/_edit_use_anchors_ = true
 
 [node name="Health Tracker" type="Label" parent="PlayerMovement"]
 offset_left = -38.0
@@ -58,10 +52,23 @@ text = "Health: "
 shape = SubResource("CapsuleShape2D_cvnsp")
 
 [node name="Powerup Timer" type="Label" parent="PlayerMovement"]
-offset_left = -61.0
+visible = false
+offset_left = -80.0
 offset_top = -120.0
-offset_right = 62.0
+offset_right = 43.0
 offset_bottom = -97.0
 text = "Powerup Timer:"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="PlayerMovement"]
+stream = ExtResource("3_6t5aa")
+volume_db = -20.0
+
+[node name="LineEdit" type="LineEdit" parent="PlayerMovement"]
+offset_left = -173.0
+offset_top = 101.0
+offset_right = 177.0
+offset_bottom = 132.0
+placeholder_text = "Enter Spell:"
+metadata/_edit_use_anchors_ = true
 
 [connection signal="body_entered" from="PlayerMovement/Area2D" to="PlayerMovement" method="_on_area_2d_body_entered"]
