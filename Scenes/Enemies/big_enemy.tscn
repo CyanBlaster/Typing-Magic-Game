@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://w8t5p57vuqu0"]
 
-[ext_resource type="Texture2D" uid="uid://5d6j0bsggb43" path="res://Sprites/icon.svg" id="1_d0yqm"]
 [ext_resource type="Script" uid="uid://btfry8kr2ybtg" path="res://Scripts/big_enemy.gd" id="1_vdags"]
+[ext_resource type="Texture2D" uid="uid://dks2p7mhqqbqq" path="res://Sprites/big_enemy.png" id="2_ug50p"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vdags"]
 radius = 196.5
@@ -15,9 +15,9 @@ height = 417.0
 script = ExtResource("1_vdags")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(1, 1)
-scale = Vector2(2.9921875, 2.9921875)
-texture = ExtResource("1_d0yqm")
+position = Vector2(1.0000093, 0.99998665)
+scale = Vector2(3.0781252, 3.1562498)
+texture = ExtResource("2_ug50p")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-1.5, 0.5)

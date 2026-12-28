@@ -1,0 +1,42 @@
+[gd_scene load_steps=5 format=3 uid="uid://b0yy5hispypn1"]
+
+[ext_resource type="Texture2D" uid="uid://mtvgyt75hlyr" path="res://Sprites/Shop Stand.png" id="1_502f0"]
+[ext_resource type="Script" uid="uid://gxnbuvd4iwve" path="res://Scripts/shop_stand.gd" id="1_qrdrb"]
+[ext_resource type="Texture2D" uid="uid://dnky0t0nfs2e8" path="res://Sprites/shopkeep.png" id="2_mtqya"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qrdrb"]
+size = Vector2(254, 252)
+
+[node name="shop_stand" type="Node2D" node_paths=PackedStringArray("greeting")]
+script = ExtResource("1_qrdrb")
+greeting = NodePath("Label")
+
+[node name="Shopkeep" type="Sprite2D" parent="."]
+position = Vector2(5, -28)
+scale = Vector2(3.171875, 3.171875)
+texture = ExtResource("2_mtqya")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 1)
+scale = Vector2(3.96875, 3.96875)
+texture = ExtResource("1_502f0")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_qrdrb")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -158.0
+offset_top = -227.0
+offset_right = 172.0
+offset_bottom = -152.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+text = "Hello, and welcome to-a
+my shop! I can teach you some new spells! 
+...Of course, if you're rich enough."
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

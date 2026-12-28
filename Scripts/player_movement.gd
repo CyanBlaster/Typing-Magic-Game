@@ -16,6 +16,9 @@ var powerupTimer = 0
 @export var line : LineEdit
 @export var powerupLine : Label
 @export var saiyan : AudioStreamPlayer
+@export var throw_fireball : AudioStreamPlayer
+@export var thunderbolt : AudioStreamPlayer
+@export var icey : AudioStreamPlayer
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -34,6 +37,7 @@ func _physics_process(delta: float) -> void:
 	else: 
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 	move_and_slide()
+
 func spellCheck() -> void:
 	if(Input.is_action_just_pressed("spell")):
 		if(line.text == "fire"):
@@ -42,6 +46,7 @@ func spellCheck() -> void:
 			Fireball.position.x = global.PosX
 			Fireball.position.y = global.PosY
 			get_tree().current_scene.add_child(Fireball)
+			throw_fireball.play()
 			if(powerup):
 				line.text = ""
 				await get_tree().create_timer(0.2).timeout
@@ -49,15 +54,18 @@ func spellCheck() -> void:
 				Fireball.position.x = global.PosX
 				Fireball.position.y = global.PosY
 				get_tree().current_scene.add_child(Fireball)
+				throw_fireball.play()
 				await get_tree().create_timer(0.2).timeout
 				Fireball = fireball.instantiate()
 				Fireball.position.x = global.PosX
 				Fireball.position.y = global.PosY
 				get_tree().current_scene.add_child(Fireball)
+				throw_fireball.play()
 		elif(line.text == "ice"):
 			print("I cast Ice Spell!")
 			var Ice = ice.instantiate()
 			get_tree().current_scene.add_child(Ice)
+			icey.play()
 		elif(line.text == "thunder"):
 			print("I cast THUNDER SPELL!")
 			if(powerup):
@@ -70,6 +78,7 @@ func spellCheck() -> void:
 				Thunder.position.x = global.PosX
 				Thunder.position.y = global.PosY
 				get_tree().current_scene.add_child(Thunder)
+			thunderbolt.play()
 		elif(line.text == "earth"):
 			print("I cast Earth Spell!")
 			var Earth

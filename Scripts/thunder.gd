@@ -11,7 +11,6 @@ func _ready() -> void:
 	animation.play("strike")
 	if(direction < 0):
 		sprite.flip_h = true
-	
 
 func _physics_process(_delta: float) -> void:
 	velocity.x = SPEED * direction

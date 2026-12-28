@@ -1,16 +1,21 @@
-[gd_scene load_steps=7 format=3 uid="uid://14kva7oatccp"]
+[gd_scene load_steps=10 format=3 uid="uid://14kva7oatccp"]
 
 [ext_resource type="Texture2D" uid="uid://dw24ev74qyjly" path="res://Sprites/sky.png" id="1_fenkg"]
 [ext_resource type="PackedScene" uid="uid://c4jmebuhdckew" path="res://Scenes/Level Objects/ground.tscn" id="2_302wg"]
 [ext_resource type="PackedScene" uid="uid://ck5gp8nl5oiei" path="res://Scenes/Level Objects/player.tscn" id="3_idsh5"]
 [ext_resource type="PackedScene" uid="uid://kqaka3n03ghn" path="res://Scenes/Level Objects/block.tscn" id="4_mhlsa"]
 [ext_resource type="PackedScene" uid="uid://boo1lrjh2j2m6" path="res://Scenes/Level Objects/ice_block.tscn" id="5_302wg"]
-[ext_resource type="PackedScene" uid="uid://nyw2rdfkf2xr" path="res://slope.tscn" id="6_idsh5"]
+[ext_resource type="PackedScene" uid="uid://nyw2rdfkf2xr" path="res://Scenes/Level Objects/slope.tscn" id="6_idsh5"]
+[ext_resource type="PackedScene" uid="uid://drqawn313ye7h" path="res://Scenes/Enemies/enemy.tscn" id="7_mhlsa"]
+[ext_resource type="PackedScene" uid="uid://wpa6fjk7rnne" path="res://Scenes/Level Objects/goal.tscn" id="8_l2k66"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l2k66"]
+size = Vector2(28, 1459.5)
 
 [node name="Tutorial" type="Node2D"]
 
 [node name="Sky" type="Sprite2D" parent="."]
-position = Vector2(-199, -417)
+position = Vector2(-244, -417)
 scale = Vector2(7.984375, 7.984375)
 texture = ExtResource("1_fenkg")
 
@@ -118,5 +123,48 @@ a slippery slope
 over this wall!"
 horizontal_alignment = 1
 
+[node name="Label5" type="Label" parent="."]
+offset_left = 4321.0
+offset_top = -306.0
+offset_right = 4656.0
+offset_bottom = -87.0
+theme_override_font_sizes/font_size = 24
+text = "Roll a boulder up with the
+\"earth\" spell to crush this MF
+
+Don't worry we'll bribe
+the officials his family
+will never find out"
+horizontal_alignment = 1
+
+[node name="Label6" type="Label" parent="."]
+offset_left = 7603.0
+offset_top = -208.0
+offset_right = 7884.0
+offset_bottom = -26.0
+theme_override_font_sizes/font_size = 24
+text = "Alright, I've taught you
+everything I know;
+good luck! =D"
+horizontal_alignment = 1
+
 [node name="Slope" parent="." instance=ExtResource("6_idsh5")]
 position = Vector2(4655, 0)
+
+[node name="enemy" parent="." instance=ExtResource("7_mhlsa")]
+position = Vector2(4785, 2)
+
+[node name="Goal" parent="." instance=ExtResource("8_l2k66")]
+position = Vector2(7958, -30)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-731, -302)
+shape = SubResource("RectangleShape2D_l2k66")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(8211, -304)
+shape = SubResource("RectangleShape2D_l2k66")

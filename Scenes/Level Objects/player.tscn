@@ -1,8 +1,11 @@
-[gd_scene load_steps=7 format=3 uid="uid://ck5gp8nl5oiei"]
+[gd_scene load_steps=10 format=3 uid="uid://ck5gp8nl5oiei"]
 
 [ext_resource type="Texture2D" uid="uid://gw1fn3qsyhai" path="res://Sprites/player.png" id="2_6t5aa"]
 [ext_resource type="AudioStream" uid="uid://pv6qoo8ov3lf" path="res://Audio/dbz-powerup (3).mp3" id="3_6t5aa"]
 [ext_resource type="Script" uid="uid://b85ktvvoj86b3" path="res://Scripts/player_movement.gd" id="3_i3pqv"]
+[ext_resource type="AudioStream" uid="uid://cx2y4utif2avr" path="res://Audio/22 - FireStorm1.wav" id="4_j4ru8"]
+[ext_resource type="AudioStream" uid="uid://cn06lt7vnkkeu" path="res://Audio/16 - ThunderBeam.wav" id="5_v1slt"]
+[ext_resource type="AudioStream" uid="uid://1q3n2bcbsbxw" path="res://Audio/20 - IceSlasher.wav" id="6_wujr0"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_onrkg"]
 
@@ -20,13 +23,16 @@ position = Vector2(1, 0)
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_onrkg")
 
-[node name="PlayerMovement" type="CharacterBody2D" parent="." node_paths=PackedStringArray("label", "line", "powerupLine", "saiyan")]
+[node name="PlayerMovement" type="CharacterBody2D" parent="." node_paths=PackedStringArray("label", "line", "powerupLine", "saiyan", "throw_fireball", "thunderbolt", "icey")]
 position = Vector2(-1, 0)
 script = ExtResource("3_i3pqv")
 label = NodePath("Health Tracker")
 line = NodePath("LineEdit")
 powerupLine = NodePath("Powerup Timer")
-saiyan = NodePath("AudioStreamPlayer")
+saiyan = NodePath("Saiyan")
+throw_fireball = NodePath("Fireball")
+thunderbolt = NodePath("Thunderbolt")
+icey = NodePath("Ice")
 
 [node name="Sprite2D" type="Sprite2D" parent="PlayerMovement"]
 position = Vector2(-9, -4)
@@ -59,7 +65,7 @@ offset_right = 43.0
 offset_bottom = -97.0
 text = "Powerup Timer:"
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="PlayerMovement"]
+[node name="Saiyan" type="AudioStreamPlayer" parent="PlayerMovement"]
 stream = ExtResource("3_6t5aa")
 volume_db = -20.0
 
@@ -70,5 +76,14 @@ offset_right = 177.0
 offset_bottom = 132.0
 placeholder_text = "Enter Spell:"
 metadata/_edit_use_anchors_ = true
+
+[node name="Fireball" type="AudioStreamPlayer" parent="PlayerMovement"]
+stream = ExtResource("4_j4ru8")
+
+[node name="Thunderbolt" type="AudioStreamPlayer" parent="PlayerMovement"]
+stream = ExtResource("5_v1slt")
+
+[node name="Ice" type="AudioStreamPlayer" parent="PlayerMovement"]
+stream = ExtResource("6_wujr0")
 
 [connection signal="body_entered" from="PlayerMovement/Area2D" to="PlayerMovement" method="_on_area_2d_body_entered"]

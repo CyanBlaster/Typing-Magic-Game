@@ -1,0 +1,58 @@
+[gd_scene load_steps=7 format=3 uid="uid://b6b4a8hiw5hnj"]
+
+[ext_resource type="Texture2D" uid="uid://dw24ev74qyjly" path="res://Sprites/sky.png" id="1_gf6pq"]
+[ext_resource type="PackedScene" uid="uid://bpfa573ysaatt" path="res://Scenes/Level Objects/small_ground.tscn" id="2_iofsi"]
+[ext_resource type="PackedScene" uid="uid://b0yy5hispypn1" path="res://Scenes/Level Objects/shop_stand.tscn" id="3_7dhb0"]
+[ext_resource type="PackedScene" uid="uid://lh67q6hrdfek" path="res://Scenes/Level Objects/next_sign.tscn" id="4_2yteh"]
+[ext_resource type="PackedScene" uid="uid://ck5gp8nl5oiei" path="res://Scenes/Level Objects/player.tscn" id="5_iofsi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e7rdd"]
+size = Vector2(28, 1459.5)
+
+[node name="shop" type="Node2D"]
+
+[node name="Sky3" type="Sprite2D" parent="."]
+position = Vector2(-233, 12.000001)
+scale = Vector2(6.6953125, 6.6953125)
+texture = ExtResource("1_gf6pq")
+
+[node name="Sky2" type="Sprite2D" parent="Sky3"]
+position = Vector2(126.12133, 0)
+texture = ExtResource("1_gf6pq")
+
+[node name="Sky3" type="Sprite2D" parent="Sky3/Sky2"]
+position = Vector2(124.994125, 0)
+texture = ExtResource("1_gf6pq")
+
+[node name="Sky3" type="Sprite2D" parent="Sky3/Sky2/Sky3"]
+position = Vector2(124.994125, 0)
+texture = ExtResource("1_gf6pq")
+
+[node name="Sky3" type="Sprite2D" parent="Sky3/Sky2/Sky3/Sky3"]
+position = Vector2(124.994125, 0)
+texture = ExtResource("1_gf6pq")
+
+[node name="small ground" parent="." instance=ExtResource("2_iofsi")]
+
+[node name="small ground2" parent="." instance=ExtResource("2_iofsi")]
+position = Vector2(1781, 0)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-334, 70.75)
+shape = SubResource("RectangleShape2D_e7rdd")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(3197, 73)
+shape = SubResource("RectangleShape2D_e7rdd")
+
+[node name="shop_stand" parent="." instance=ExtResource("3_7dhb0")]
+position = Vector2(1424, 308)
+
+[node name="next sign" parent="." instance=ExtResource("4_2yteh")]
+position = Vector2(2913, 347)
+
+[node name="Player" parent="." instance=ExtResource("5_iofsi")]
