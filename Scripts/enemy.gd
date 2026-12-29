@@ -1,6 +1,5 @@
 extends CharacterBody2D
 
-
 const SPEED = 2500.0
 var health = 2
 
@@ -16,12 +15,12 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
-	if(area.name.begins_with("fireball") or area.name.begins_with("thunder2")):
+	if(area.name.begins_with("fireball") or area.name.begins_with("thunder2") or area.name.begins_with("crusher")):
 		health -= 2
 		if(health <= 0):
 			global.money += 1
 			queue_free()
-	elif(area.name.begins_with("fireball") or area.name.begins_with("thunder") or area.name.begins_with("crusher")):
+	elif(area.name.begins_with("thunder")):
 		health -= 1
 		if(health <= 0):
 			global.money += 1

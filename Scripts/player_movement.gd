@@ -13,6 +13,7 @@ var health = 10
 var powerup = false
 var powerupTimer = 0
 @export var label : Label
+@export var moneyTracker : Label
 @export var line : LineEdit
 @export var powerupLine : Label
 @export var saiyan : AudioStreamPlayer
@@ -106,8 +107,9 @@ func spellCheck() -> void:
 		line.text = ""
 
 func _process(delta: float) -> void:
-	label.text = "Health:" + str(health)
-	powerupLine.text = "Powerup Timer:" + str(round(powerupTimer))
+	label.text = "Health: " + str(health)
+	moneyTracker.text = "Money: " + str(global.money)
+	powerupLine.text = "Powerup Timer: " + str(round(powerupTimer))
 	spellCheck()
 	if(powerup):
 		powerupLine.show()

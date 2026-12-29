@@ -26,4 +26,5 @@ func _process(delta: float) -> void:
 
 func _on_fireball_body_entered(body: Node2D) -> void:
 	if(body.name.begins_with("enemy") or body.name.begins_with("ice")):
+		print(body.name)
 		timerStart = true

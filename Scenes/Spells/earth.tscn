@@ -11,8 +11,8 @@ radius = 85.0
 height = 174.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_i8j47"]
-radius = 71.0
-height = 184.0
+radius = 82.0
+height = 180.0
 
 [node name="earth" type="CharacterBody2D"]
 script = ExtResource("1_ngbl3")
