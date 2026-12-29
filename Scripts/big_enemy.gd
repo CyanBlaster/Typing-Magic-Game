@@ -18,10 +18,12 @@ func _physics_process(delta: float) -> void:
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if(area.name.begins_with("fireball") or area.name.begins_with("thunder2")):
 		health -= 2
+		global.money += 5
 		if(health <= 0):
 			queue_free()
 	elif(area.name.begins_with("thunder") or area.name.begins_with("crusher")):
 		health -= 1
+		global.money += 5
 		if(health <= 0):
 			queue_free()
 
@@ -29,9 +31,11 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if(body.name.begins_with("fireball") or body.name.begins_with("thunder2")):
 		health -= 2
+		global.money += 5
 		if(health <= 0):
 			queue_free()
 	elif(body.name.begins_with("thunder") or body.name.begins_with("crusher")):
 		health -= 1
+		global.money += 5 
 		if(health <= 0):
 			queue_free()

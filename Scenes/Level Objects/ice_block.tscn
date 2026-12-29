@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://boo1lrjh2j2m6"]
+[gd_scene load_steps=6 format=3 uid="uid://boo1lrjh2j2m6"]
 
 [ext_resource type="Script" uid="uid://bq3nofavs2al7" path="res://Scripts/ice_block.gd" id="1_5rd16"]
 [ext_resource type="Texture2D" uid="uid://ci438wqvyj4e8" path="res://Sprites/Ice Block.png" id="2_5rd16"]
+[ext_resource type="AudioStream" uid="uid://c6tw6ikheql5s" path="res://Audio/33 - Err.wav" id="3_nke5j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5rd16"]
 size = Vector2(128, 128)
@@ -9,8 +10,10 @@ size = Vector2(128, 128)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nke5j"]
 size = Vector2(133, 133)
 
-[node name="ice block" type="Node2D"]
+[node name="ice block" type="Node2D" node_paths=PackedStringArray("Static", "Audio")]
 script = ExtResource("1_5rd16")
+Static = NodePath("ice2/CollisionShape2D")
+Audio = NodePath("AudioStreamPlayer")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(-1.2750049, 1.0000026)
@@ -29,5 +32,8 @@ shape = SubResource("RectangleShape2D_5rd16")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ice"]
 position = Vector2(-0.5, 0.5)
 shape = SubResource("RectangleShape2D_nke5j")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_nke5j")
 
 [connection signal="area_entered" from="ice" to="." method="_on_area_2d_area_entered"]

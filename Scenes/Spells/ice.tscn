@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://6ihtelaijumt"]
+[gd_scene load_steps=6 format=3 uid="uid://6ihtelaijumt"]
 
 [ext_resource type="Texture2D" uid="uid://ci438wqvyj4e8" path="res://Sprites/Ice Block.png" id="1_mifcs"]
 [ext_resource type="Script" uid="uid://bpxlhfi3tlw2i" path="res://Scripts/ice.gd" id="1_uice2"]
+[ext_resource type="AudioStream" uid="uid://c6tw6ikheql5s" path="res://Audio/33 - Err.wav" id="3_ps7jt"]
 
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_lryxu"]
 points = PackedVector2Array(0, 0, 200, 200, 200, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
@@ -33,6 +34,9 @@ region_rect = Rect2(142.13303, 232.43182, 17.323349, 15.901123)
 position = Vector2(-25, 67)
 rotation = 1.5707964
 shape = SubResource("ConvexPolygonShape2D_uice2")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_ps7jt")
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

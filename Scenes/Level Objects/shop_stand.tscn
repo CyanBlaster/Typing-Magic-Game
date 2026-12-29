@@ -7,10 +7,14 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qrdrb"]
 size = Vector2(254, 252)
 
-[node name="shop_stand" type="Node2D" node_paths=PackedStringArray("greeting", "available_spells")]
+[node name="shop_stand" type="Node2D" node_paths=PackedStringArray("greeting", "available_spells", "thunder_button", "powerup_button", "ride_button", "heal_button")]
 script = ExtResource("1_qrdrb")
 greeting = NodePath("Label")
 available_spells = NodePath("Label2")
+thunder_button = NodePath("Thunder Button")
+powerup_button = NodePath("Powerup Button")
+ride_button = NodePath("Ride Button")
+heal_button = NodePath("Heal Button")
 
 [node name="Shopkeep" type="Sprite2D" parent="."]
 position = Vector2(5, -28)
@@ -48,33 +52,37 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 32
 text = "Available Spells:"
 
-[node name="Button" type="Button" parent="."]
-offset_left = 221.0
+[node name="Thunder Button" type="Button" parent="."]
+offset_left = 222.0
 offset_top = -130.0
-offset_right = 370.0
+offset_right = 450.0
 offset_bottom = -99.0
-text = "Buy Thunder Spell"
+text = "Buy Thunder Spell - 3 Money"
 
-[node name="Button2" type="Button" parent="."]
-offset_left = 221.0
-offset_top = -98.0
-offset_right = 373.0
-offset_bottom = -67.0
-text = "Buy Powerup Spell"
+[node name="Powerup Button" type="Button" parent="."]
+offset_left = 222.0
+offset_top = -96.0
+offset_right = 463.0
+offset_bottom = -65.0
+text = "Buy Powerup Spell - 15 money"
 
-[node name="Button3" type="Button" parent="."]
+[node name="Ride Button" type="Button" parent="."]
 offset_left = 222.0
 offset_top = -62.0
 offset_right = 339.0
 offset_bottom = -31.0
-text = "Buy Ride Spell"
+text = "Buy Ride Spell - 7 money"
 
-[node name="Button4" type="Button" parent="."]
-offset_left = 223.0
+[node name="Heal Button" type="Button" parent="."]
+offset_left = 222.0
 offset_top = -28.0
-offset_right = 341.0
+offset_right = 429.0
 offset_bottom = 3.0
-text = "Buy Heal Spell"
+text = "Buy Heal Spell - 10 money"
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="pressed" from="Thunder Button" to="." method="_on_thunder_button_pressed"]
+[connection signal="pressed" from="Powerup Button" to="." method="_on_powerup_button_pressed"]
+[connection signal="pressed" from="Ride Button" to="." method="_on_ride_button_pressed"]
+[connection signal="pressed" from="Heal Button" to="." method="_on_heal_button_pressed"]
