@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://14kva7oatccp"]
+[gd_scene load_steps=9 format=3 uid="uid://14kva7oatccp"]
 
 [ext_resource type="Texture2D" uid="uid://dw24ev74qyjly" path="res://Sprites/sky.png" id="1_fenkg"]
 [ext_resource type="PackedScene" uid="uid://c4jmebuhdckew" path="res://Scenes/Level Objects/ground.tscn" id="2_302wg"]
@@ -8,9 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://nyw2rdfkf2xr" path="res://Scenes/Level Objects/slope.tscn" id="6_idsh5"]
 [ext_resource type="PackedScene" uid="uid://drqawn313ye7h" path="res://Scenes/Enemies/enemy.tscn" id="7_mhlsa"]
 [ext_resource type="PackedScene" uid="uid://wpa6fjk7rnne" path="res://Scenes/Level Objects/goal.tscn" id="8_l2k66"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_l2k66"]
-size = Vector2(28, 1459.5)
 
 [node name="Tutorial" type="Node2D"]
 
@@ -53,8 +50,6 @@ texture = ExtResource("1_fenkg")
 
 [node name="Ground" parent="." instance=ExtResource("2_302wg")]
 position = Vector2(-712, -378)
-
-[node name="Player" parent="." instance=ExtResource("3_idsh5")]
 
 [node name="block" parent="." instance=ExtResource("4_mhlsa")]
 position = Vector2(884, -6)
@@ -151,20 +146,16 @@ horizontal_alignment = 1
 [node name="Slope" parent="." instance=ExtResource("6_idsh5")]
 position = Vector2(4655, 0)
 
+[node name="Player" parent="." instance=ExtResource("3_idsh5")]
+
 [node name="enemy" parent="." instance=ExtResource("7_mhlsa")]
 position = Vector2(4785, 2)
 
 [node name="Goal" parent="." instance=ExtResource("8_l2k66")]
 position = Vector2(7958, -30)
 
-[node name="StaticBody2D" type="StaticBody2D" parent="."]
+[node name="block4" parent="." instance=ExtResource("4_mhlsa")]
+position = Vector2(3740, -3)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
-position = Vector2(-731, -302)
-shape = SubResource("RectangleShape2D_l2k66")
-
-[node name="StaticBody2D2" type="StaticBody2D" parent="."]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
-position = Vector2(8211, -304)
-shape = SubResource("RectangleShape2D_l2k66")
+[node name="block5" parent="." instance=ExtResource("4_mhlsa")]
+position = Vector2(3740, -132)

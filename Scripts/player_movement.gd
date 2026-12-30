@@ -67,7 +67,7 @@ func spellCheck() -> void:
 			var Ice = ice.instantiate()
 			get_tree().current_scene.add_child(Ice)
 			icey.play()
-		elif(line.text == "thunder"):
+		elif(line.text == "thunder" && global.boughtThunder):
 			print("I cast THUNDER SPELL!")
 			if(powerup):
 				var Thunder = bigThunder.instantiate()
@@ -90,16 +90,16 @@ func spellCheck() -> void:
 			Earth.position.x = global.PosX + 100
 			Earth.position.y = global.PosY
 			get_tree().current_scene.add_child(Earth)
-		elif(line.text == "ride"):
+		elif(line.text == "ride" && global.boughtRide):
 			print("I cast Ride Spell!")
 			var Ride = ride.instantiate()
 			Ride.position.x = global.PosX + 100
 			Ride.position.y = global.PosY
 			get_tree().current_scene.add_child(Ride)
-		elif(line.text == "Magical-Heal"):
+		elif(line.text == "Magical-Heal" && global.boughtHeal):
 			print("I cast Heal Spell!")
 			health += 1
-		elif(line.text == "Limit-Break"):
+		elif(line.text == "Limit-Break" && global.boughtPower):
 			print("I cast Power Spell!")
 			saiyan.play()
 			powerupTimer = 15

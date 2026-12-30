@@ -1,0 +1,93 @@
+[gd_scene load_steps=6 format=3 uid="uid://bri6f0x4n54n5"]
+
+[ext_resource type="PackedScene" uid="uid://c4jmebuhdckew" path="res://Scenes/Level Objects/ground.tscn" id="1_cplo6"]
+[ext_resource type="Texture2D" uid="uid://dw24ev74qyjly" path="res://Sprites/sky.png" id="1_lx1yv"]
+[ext_resource type="PackedScene" uid="uid://ck5gp8nl5oiei" path="res://Scenes/Level Objects/player.tscn" id="2_lx1yv"]
+[ext_resource type="PackedScene" uid="uid://wpa6fjk7rnne" path="res://Scenes/Level Objects/goal.tscn" id="4_hu5cf"]
+[ext_resource type="PackedScene" uid="uid://drqawn313ye7h" path="res://Scenes/Enemies/enemy.tscn" id="5_m476c"]
+
+[node name="main_scene_2" type="Node2D"]
+
+[node name="Sky" type="Sprite2D" parent="."]
+position = Vector2(269, -232)
+scale = Vector2(7.984375, 7.984375)
+texture = ExtResource("1_lx1yv")
+
+[node name="Sky2" type="Sprite2D" parent="Sky"]
+position = Vector2(126.12133, 0)
+texture = ExtResource("1_lx1yv")
+
+[node name="Sky3" type="Sprite2D" parent="Sky/Sky2"]
+position = Vector2(124.994125, 0)
+texture = ExtResource("1_lx1yv")
+
+[node name="Sky3" type="Sprite2D" parent="Sky"]
+position = Vector2(377.7378, -0.25048923)
+texture = ExtResource("1_lx1yv")
+
+[node name="Sky2" type="Sprite2D" parent="Sky/Sky3"]
+position = Vector2(126.12133, 0)
+texture = ExtResource("1_lx1yv")
+
+[node name="Sky3" type="Sprite2D" parent="Sky/Sky3/Sky2"]
+position = Vector2(124.994125, 0)
+texture = ExtResource("1_lx1yv")
+
+[node name="Sky4" type="Sprite2D" parent="Sky"]
+position = Vector2(755.85126, -0.25048923)
+texture = ExtResource("1_lx1yv")
+
+[node name="Sky2" type="Sprite2D" parent="Sky/Sky4"]
+position = Vector2(126.12133, 0)
+texture = ExtResource("1_lx1yv")
+
+[node name="Sky3" type="Sprite2D" parent="Sky/Sky4/Sky2"]
+position = Vector2(124.994125, 0)
+texture = ExtResource("1_lx1yv")
+
+[node name="Ground" parent="." instance=ExtResource("1_cplo6")]
+position = Vector2(-230, -179)
+
+[node name="Player" parent="." instance=ExtResource("2_lx1yv")]
+
+[node name="Goal" parent="." instance=ExtResource("4_hu5cf")]
+position = Vector2(8362, 170)
+
+[node name="enemy" parent="." instance=ExtResource("5_m476c")]
+position = Vector2(3707, 205)
+
+[node name="enemy2" parent="." instance=ExtResource("5_m476c")]
+position = Vector2(3889, -133)
+
+[node name="enemy3" parent="." instance=ExtResource("5_m476c")]
+position = Vector2(3951, -28)
+
+[node name="enemy4" parent="." instance=ExtResource("5_m476c")]
+position = Vector2(3829, -20)
+
+[node name="enemy5" parent="." instance=ExtResource("5_m476c")]
+position = Vector2(4013, 92)
+
+[node name="enemy6" parent="." instance=ExtResource("5_m476c")]
+position = Vector2(3887, 89)
+
+[node name="enemy7" parent="." instance=ExtResource("5_m476c")]
+position = Vector2(3768, 92)
+
+[node name="enemy8" parent="." instance=ExtResource("5_m476c")]
+position = Vector2(4066, 202)
+
+[node name="enemy9" parent="." instance=ExtResource("5_m476c")]
+position = Vector2(3943, 202)
+
+[node name="enemy10" parent="." instance=ExtResource("5_m476c")]
+position = Vector2(3824, 205)
+
+[node name="enemy11" parent="." instance=ExtResource("5_m476c")]
+position = Vector2(5353, 154)
+
+[node name="enemy12" parent="." instance=ExtResource("5_m476c")]
+position = Vector2(5757, 113)
+
+[node name="enemy13" parent="." instance=ExtResource("5_m476c")]
+position = Vector2(6282, -14)

@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://bjnnjnic57q0f"]
+[gd_scene load_steps=7 format=3 uid="uid://bjnnjnic57q0f"]
 
 [ext_resource type="Script" uid="uid://d1wfaluy5la7r" path="res://Scripts/earth.gd" id="1_ngbl3"]
 [ext_resource type="Texture2D" uid="uid://cto4t17rm0kfi" path="res://Sprites/boulder.webp" id="2_8nujt"]
+[ext_resource type="AudioStream" uid="uid://b87xjohnd0qx1" path="res://Audio/bone-crack.mp3" id="3_iqk36"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_i8j47"]
 radius = 84.85281
@@ -14,8 +15,9 @@ height = 174.0
 radius = 82.0
 height = 180.0
 
-[node name="earth" type="CharacterBody2D"]
+[node name="earth" type="CharacterBody2D" node_paths=PackedStringArray("audio")]
 script = ExtResource("1_ngbl3")
+audio = NodePath("AudioStreamPlayer")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_8nujt")
@@ -34,5 +36,9 @@ shape = SubResource("CapsuleShape2D_8nujt")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="crusher"]
 shape = SubResource("CapsuleShape2D_i8j47")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_iqk36")
+
 [connection signal="area_entered" from="pushie" to="." method="_on_area_2d_area_entered"]
 [connection signal="area_exited" from="pushie" to="." method="_on_area_2d_area_exited"]
+[connection signal="area_entered" from="crusher" to="." method="_on_crusher_area_entered"]

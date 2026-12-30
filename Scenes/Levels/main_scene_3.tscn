@@ -1,0 +1,69 @@
+[gd_scene load_steps=6 format=3 uid="uid://qgu3j2ih4arw"]
+
+[ext_resource type="Texture2D" uid="uid://dw24ev74qyjly" path="res://Sprites/sky.png" id="1_dax3i"]
+[ext_resource type="PackedScene" uid="uid://c4jmebuhdckew" path="res://Scenes/Level Objects/ground.tscn" id="2_wxp3n"]
+[ext_resource type="PackedScene" uid="uid://ck5gp8nl5oiei" path="res://Scenes/Level Objects/player.tscn" id="3_5bddn"]
+[ext_resource type="PackedScene" uid="uid://wpa6fjk7rnne" path="res://Scenes/Level Objects/goal.tscn" id="4_8jj1l"]
+[ext_resource type="PackedScene" uid="uid://w8t5p57vuqu0" path="res://Scenes/Enemies/big_enemy.tscn" id="5_wxp3n"]
+
+[node name="main_scene_3" type="Node2D"]
+
+[node name="Sky" type="Sprite2D" parent="."]
+position = Vector2(269, -232)
+scale = Vector2(7.984375, 7.984375)
+texture = ExtResource("1_dax3i")
+
+[node name="Sky2" type="Sprite2D" parent="Sky"]
+position = Vector2(126.12133, 0)
+texture = ExtResource("1_dax3i")
+
+[node name="Sky3" type="Sprite2D" parent="Sky/Sky2"]
+position = Vector2(124.994125, 0)
+texture = ExtResource("1_dax3i")
+
+[node name="Sky3" type="Sprite2D" parent="Sky"]
+position = Vector2(377.7378, -0.25048923)
+texture = ExtResource("1_dax3i")
+
+[node name="Sky2" type="Sprite2D" parent="Sky/Sky3"]
+position = Vector2(126.12133, 0)
+texture = ExtResource("1_dax3i")
+
+[node name="Sky3" type="Sprite2D" parent="Sky/Sky3/Sky2"]
+position = Vector2(124.994125, 0)
+texture = ExtResource("1_dax3i")
+
+[node name="Sky4" type="Sprite2D" parent="Sky"]
+position = Vector2(755.85126, -0.25048923)
+texture = ExtResource("1_dax3i")
+
+[node name="Sky2" type="Sprite2D" parent="Sky/Sky4"]
+position = Vector2(126.12133, 0)
+texture = ExtResource("1_dax3i")
+
+[node name="Sky3" type="Sprite2D" parent="Sky/Sky4/Sky2"]
+position = Vector2(124.994125, 0)
+texture = ExtResource("1_dax3i")
+
+[node name="Ground" parent="." instance=ExtResource("2_wxp3n")]
+position = Vector2(-230, -179)
+
+[node name="Player" parent="." instance=ExtResource("3_5bddn")]
+
+[node name="Goal" parent="." instance=ExtResource("4_8jj1l")]
+position = Vector2(8362, 170)
+
+[node name="big enemy" parent="." instance=ExtResource("5_wxp3n")]
+position = Vector2(2708, 22)
+
+[node name="big enemy2" parent="." instance=ExtResource("5_wxp3n")]
+position = Vector2(3229, 11)
+
+[node name="big enemy3" parent="." instance=ExtResource("5_wxp3n")]
+position = Vector2(3879, 11)
+
+[node name="big enemy4" parent="." instance=ExtResource("5_wxp3n")]
+position = Vector2(5049, 22)
+
+[node name="big enemy5" parent="." instance=ExtResource("5_wxp3n")]
+position = Vector2(6186, 33)

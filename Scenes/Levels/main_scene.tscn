@@ -1,16 +1,21 @@
-[gd_scene load_steps=8 format=3 uid="uid://ce4extfm5nlll"]
+[gd_scene load_steps=12 format=3 uid="uid://ce4extfm5nlll"]
 
+[ext_resource type="Script" uid="uid://dlptyr8a12nqx" path="res://Scripts/main_scene.gd" id="1_7gdix"]
 [ext_resource type="Texture2D" uid="uid://dw24ev74qyjly" path="res://Sprites/sky.png" id="1_y75am"]
 [ext_resource type="PackedScene" uid="uid://c4jmebuhdckew" path="res://Scenes/Level Objects/ground.tscn" id="2_mlt2l"]
 [ext_resource type="PackedScene" uid="uid://ck5gp8nl5oiei" path="res://Scenes/Level Objects/player.tscn" id="3_7gdix"]
 [ext_resource type="PackedScene" uid="uid://drqawn313ye7h" path="res://Scenes/Enemies/enemy.tscn" id="4_3yv8q"]
 [ext_resource type="PackedScene" uid="uid://w8t5p57vuqu0" path="res://Scenes/Enemies/big_enemy.tscn" id="5_sfeaa"]
 [ext_resource type="PackedScene" uid="uid://wpa6fjk7rnne" path="res://Scenes/Level Objects/goal.tscn" id="6_mlt2l"]
+[ext_resource type="PackedScene" uid="uid://nyw2rdfkf2xr" path="res://Scenes/Level Objects/slope.tscn" id="8_sfeaa"]
+[ext_resource type="PackedScene" uid="uid://boo1lrjh2j2m6" path="res://Scenes/Level Objects/ice_block.tscn" id="9_0ng4x"]
+[ext_resource type="PackedScene" uid="uid://kqaka3n03ghn" path="res://Scenes/Level Objects/block.tscn" id="10_0ng4x"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mlt2l"]
 size = Vector2(28, 1459.5)
 
 [node name="Level" type="Node2D"]
+script = ExtResource("1_7gdix")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 
@@ -58,40 +63,40 @@ position = Vector2(-593, -24)
 position = Vector2(2, 2)
 
 [node name="enemy" parent="." instance=ExtResource("4_3yv8q")]
-position = Vector2(2292, 357)
+position = Vector2(1419, 341)
 
 [node name="enemy2" parent="." instance=ExtResource("4_3yv8q")]
 position = Vector2(3283, 353)
 
 [node name="enemy5" parent="." instance=ExtResource("4_3yv8q")]
-position = Vector2(4415, 348)
+position = Vector2(4432, 94)
 
 [node name="enemy8" parent="." instance=ExtResource("4_3yv8q")]
-position = Vector2(7123, 339)
+position = Vector2(6317, 339)
 
 [node name="enemy9" parent="." instance=ExtResource("4_3yv8q")]
-position = Vector2(6454, 347)
+position = Vector2(6145, 339)
 
 [node name="enemy10" parent="." instance=ExtResource("4_3yv8q")]
-position = Vector2(5762, 364)
+position = Vector2(5575, 349)
 
 [node name="enemy11" parent="." instance=ExtResource("4_3yv8q")]
 position = Vector2(5107, 348)
 
 [node name="enemy6" parent="." instance=ExtResource("4_3yv8q")]
-position = Vector2(3955, 349)
+position = Vector2(4261, 82)
 
 [node name="enemy7" parent="." instance=ExtResource("4_3yv8q")]
-position = Vector2(3596, 352)
+position = Vector2(2523, 341)
 
 [node name="enemy3" parent="." instance=ExtResource("4_3yv8q")]
-position = Vector2(2708, 350)
+position = Vector2(2030, 333)
 
 [node name="enemy4" parent="." instance=ExtResource("4_3yv8q")]
 position = Vector2(2993, 353)
 
 [node name="big enemy" parent="." instance=ExtResource("5_sfeaa")]
-position = Vector2(7908, 215)
+position = Vector2(7733, 207)
 
 [node name="Goal" parent="." instance=ExtResource("6_mlt2l")]
 position = Vector2(8215, 325)
@@ -107,3 +112,27 @@ shape = SubResource("RectangleShape2D_mlt2l")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
 position = Vector2(8332, 58)
 shape = SubResource("RectangleShape2D_mlt2l")
+
+[node name="Slope" parent="." instance=ExtResource("8_sfeaa")]
+position = Vector2(4175, 339)
+scale = Vector2(1.3, 1.3)
+
+[node name="Slope2" parent="." instance=ExtResource("8_sfeaa")]
+position = Vector2(4607.0005, 318)
+rotation = 1.5707964
+scale = Vector2(1.3, 1.3)
+
+[node name="ice block" parent="." instance=ExtResource("9_0ng4x")]
+position = Vector2(4335, 346)
+
+[node name="ice block2" parent="ice block" instance=ExtResource("9_0ng4x")]
+position = Vector2(0, -129)
+
+[node name="ice block3" parent="ice block" instance=ExtResource("9_0ng4x")]
+position = Vector2(128, 0)
+
+[node name="ice block4" parent="ice block" instance=ExtResource("9_0ng4x")]
+position = Vector2(128, -129)
+
+[node name="block" parent="." instance=ExtResource("10_0ng4x")]
+position = Vector2(3419, 345)

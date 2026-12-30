@@ -14,5 +14,4 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if (body.name.begins_with("Player")):
-		if(global.level == 1):
-			get_tree().change_scene_to_file("res://Scenes/Levels/shop.tscn")
+		get_tree().change_scene_to_file("res://Scenes/Levels/shop.tscn")
