@@ -119,5 +119,5 @@ func _process(delta: float) -> void:
 			powerupLine.hide()
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	if(body.name.begins_with("enemy")):
+	if(body.name.begins_with("enemy") or body.name.begins_with("big")):
 		health -= 1

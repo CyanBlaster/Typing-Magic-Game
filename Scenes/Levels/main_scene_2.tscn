@@ -1,10 +1,12 @@
-[gd_scene load_steps=6 format=3 uid="uid://bri6f0x4n54n5"]
+[gd_scene load_steps=8 format=3 uid="uid://bri6f0x4n54n5"]
 
 [ext_resource type="PackedScene" uid="uid://c4jmebuhdckew" path="res://Scenes/Level Objects/ground.tscn" id="1_cplo6"]
 [ext_resource type="Texture2D" uid="uid://dw24ev74qyjly" path="res://Sprites/sky.png" id="1_lx1yv"]
 [ext_resource type="PackedScene" uid="uid://ck5gp8nl5oiei" path="res://Scenes/Level Objects/player.tscn" id="2_lx1yv"]
 [ext_resource type="PackedScene" uid="uid://wpa6fjk7rnne" path="res://Scenes/Level Objects/goal.tscn" id="4_hu5cf"]
 [ext_resource type="PackedScene" uid="uid://drqawn313ye7h" path="res://Scenes/Enemies/enemy.tscn" id="5_m476c"]
+[ext_resource type="PackedScene" uid="uid://w8t5p57vuqu0" path="res://Scenes/Enemies/big_enemy.tscn" id="6_7r6hp"]
+[ext_resource type="PackedScene" uid="uid://nyw2rdfkf2xr" path="res://Scenes/Level Objects/slope.tscn" id="7_cyprn"]
 
 [node name="main_scene_2" type="Node2D"]
 
@@ -84,10 +86,41 @@ position = Vector2(3943, 202)
 position = Vector2(3824, 205)
 
 [node name="enemy11" parent="." instance=ExtResource("5_m476c")]
-position = Vector2(5353, 154)
+position = Vector2(6577, 201)
+
+[node name="enemy14" parent="." instance=ExtResource("5_m476c")]
+position = Vector2(6707, 203)
+
+[node name="enemy15" parent="." instance=ExtResource("5_m476c")]
+position = Vector2(6648, 69)
 
 [node name="enemy12" parent="." instance=ExtResource("5_m476c")]
-position = Vector2(5757, 113)
+position = Vector2(4835, 195)
 
 [node name="enemy13" parent="." instance=ExtResource("5_m476c")]
-position = Vector2(6282, -14)
+position = Vector2(5660, 187)
+
+[node name="enemy16" parent="." instance=ExtResource("5_m476c")]
+position = Vector2(2108, 198)
+
+[node name="enemy17" parent="." instance=ExtResource("5_m476c")]
+position = Vector2(2230, 89)
+
+[node name="enemy18" parent="." instance=ExtResource("5_m476c")]
+position = Vector2(2370, -8)
+
+[node name="enemy19" parent="." instance=ExtResource("5_m476c")]
+position = Vector2(2500, 80)
+
+[node name="enemy20" parent="." instance=ExtResource("5_m476c")]
+position = Vector2(2646, 189)
+
+[node name="big enemy" parent="." instance=ExtResource("6_7r6hp")]
+position = Vector2(7567, 48)
+
+[node name="Slope" parent="." instance=ExtResource("7_cyprn")]
+position = Vector2(2296, 199)
+
+[node name="Slope2" parent="." instance=ExtResource("7_cyprn")]
+position = Vector2(2432, 187)
+rotation = 1.5707964

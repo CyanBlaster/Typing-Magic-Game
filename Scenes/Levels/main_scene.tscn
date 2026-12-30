@@ -1,11 +1,10 @@
-[gd_scene load_steps=12 format=3 uid="uid://ce4extfm5nlll"]
+[gd_scene load_steps=11 format=3 uid="uid://ce4extfm5nlll"]
 
 [ext_resource type="Script" uid="uid://dlptyr8a12nqx" path="res://Scripts/main_scene.gd" id="1_7gdix"]
 [ext_resource type="Texture2D" uid="uid://dw24ev74qyjly" path="res://Sprites/sky.png" id="1_y75am"]
 [ext_resource type="PackedScene" uid="uid://c4jmebuhdckew" path="res://Scenes/Level Objects/ground.tscn" id="2_mlt2l"]
 [ext_resource type="PackedScene" uid="uid://ck5gp8nl5oiei" path="res://Scenes/Level Objects/player.tscn" id="3_7gdix"]
 [ext_resource type="PackedScene" uid="uid://drqawn313ye7h" path="res://Scenes/Enemies/enemy.tscn" id="4_3yv8q"]
-[ext_resource type="PackedScene" uid="uid://w8t5p57vuqu0" path="res://Scenes/Enemies/big_enemy.tscn" id="5_sfeaa"]
 [ext_resource type="PackedScene" uid="uid://wpa6fjk7rnne" path="res://Scenes/Level Objects/goal.tscn" id="6_mlt2l"]
 [ext_resource type="PackedScene" uid="uid://nyw2rdfkf2xr" path="res://Scenes/Level Objects/slope.tscn" id="8_sfeaa"]
 [ext_resource type="PackedScene" uid="uid://boo1lrjh2j2m6" path="res://Scenes/Level Objects/ice_block.tscn" id="9_0ng4x"]
@@ -94,9 +93,6 @@ position = Vector2(2030, 333)
 
 [node name="enemy4" parent="." instance=ExtResource("4_3yv8q")]
 position = Vector2(2993, 353)
-
-[node name="big enemy" parent="." instance=ExtResource("5_sfeaa")]
-position = Vector2(7733, 207)
 
 [node name="Goal" parent="." instance=ExtResource("6_mlt2l")]
 position = Vector2(8215, 325)

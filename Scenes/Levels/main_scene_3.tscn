@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://qgu3j2ih4arw"]
+[gd_scene load_steps=7 format=3 uid="uid://qgu3j2ih4arw"]
 
 [ext_resource type="Texture2D" uid="uid://dw24ev74qyjly" path="res://Sprites/sky.png" id="1_dax3i"]
 [ext_resource type="PackedScene" uid="uid://c4jmebuhdckew" path="res://Scenes/Level Objects/ground.tscn" id="2_wxp3n"]
 [ext_resource type="PackedScene" uid="uid://ck5gp8nl5oiei" path="res://Scenes/Level Objects/player.tscn" id="3_5bddn"]
 [ext_resource type="PackedScene" uid="uid://wpa6fjk7rnne" path="res://Scenes/Level Objects/goal.tscn" id="4_8jj1l"]
 [ext_resource type="PackedScene" uid="uid://w8t5p57vuqu0" path="res://Scenes/Enemies/big_enemy.tscn" id="5_wxp3n"]
+[ext_resource type="PackedScene" uid="uid://drqawn313ye7h" path="res://Scenes/Enemies/enemy.tscn" id="6_5bddn"]
 
 [node name="main_scene_3" type="Node2D"]
 
@@ -54,16 +55,40 @@ position = Vector2(-230, -179)
 position = Vector2(8362, 170)
 
 [node name="big enemy" parent="." instance=ExtResource("5_wxp3n")]
-position = Vector2(2708, 22)
+position = Vector2(3250, 12)
 
 [node name="big enemy2" parent="." instance=ExtResource("5_wxp3n")]
-position = Vector2(3229, 11)
+position = Vector2(5041, 21)
 
 [node name="big enemy3" parent="." instance=ExtResource("5_wxp3n")]
-position = Vector2(3879, 11)
+position = Vector2(7468, -328)
 
 [node name="big enemy4" parent="." instance=ExtResource("5_wxp3n")]
-position = Vector2(5049, 22)
+position = Vector2(7245, 39)
 
 [node name="big enemy5" parent="." instance=ExtResource("5_wxp3n")]
-position = Vector2(6186, 33)
+position = Vector2(7654, 39)
+
+[node name="enemy" parent="." instance=ExtResource("6_5bddn")]
+position = Vector2(1399, 79)
+
+[node name="enemy2" parent="." instance=ExtResource("6_5bddn")]
+position = Vector2(2443, 128)
+
+[node name="enemy7" parent="." instance=ExtResource("6_5bddn")]
+position = Vector2(4378, 156)
+
+[node name="enemy8" parent="." instance=ExtResource("6_5bddn")]
+position = Vector2(3844, 161)
+
+[node name="enemy4" parent="." instance=ExtResource("6_5bddn")]
+position = Vector2(5693, 98)
+
+[node name="enemy5" parent="." instance=ExtResource("6_5bddn")]
+position = Vector2(6461, 196)
+
+[node name="enemy6" parent="." instance=ExtResource("6_5bddn")]
+position = Vector2(6028, 167)
+
+[node name="enemy3" parent="." instance=ExtResource("6_5bddn")]
+position = Vector2(1862, 99)
